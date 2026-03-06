@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Chá de Panela - Kevin & Yasmin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:#faf7fb;
+color:#444;
+}
+
+header{
+background:linear-gradient(135deg,#d8b4f8,#fbcfe8);
+color:white;
+text-align:center;
+padding:70px 20px;
+}
+
+header h1{
+font-family:"Playfair Display";
+font-size:50px;
+margin:10px 0;
+}
+
+header h2{
+font-weight:300;
+margin-top:5px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:30px;
+}
+
+.info{
+background:white;
+padding:25px;
+border-radius:12px;
+margin-bottom:30px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+input{
+padding:12px;
+width:70%;
+border-radius:8px;
+border:1px solid #ddd;
+margin:20px 0;
+font-size:16px;
+}
+
+.presente{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:white;
+margin:8px 0;
+padding:12px 15px;
+border-radius:8px;
+box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+button{
+background:#c084fc;
+border:none;
+color:white;
+padding:8px 14px;
+border-radius:6px;
+cursor:pointer;
+font-weight:500;
+}
+
+button:hover{
+background:#a855f7;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#777;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Chá de Panela</h1>
+<h2>Kevin & Yasmin</h2>
+<p>Vamos celebrar juntos esse momento especial 💖</p>
+
+</header>
+
+<div class="container">
+
+<div class="info">
+
+<h3>📅 Data</h3>
+<p><b>09 de maio de 2026</b></p>
+
+<h3>📍 Local</h3>
+<p>
+Cofap<br>
+Rua Rosa Kasinski, 802<br>
+Bairro Capuava
+</p>
+
+<p>Escolha um presente e confirme pelo WhatsApp.</p>
+
+<input type="text" id="nome" placeholder="Digite seu nome">
+
+</div>
+
+<div id="lista"></div>
+
+</div>
+
+<footer>
+Kevin & Yasmin agradecem seu carinho 💕
+</footer>
+
+<script>
+
+const whatsappNumero = "5511999999999" // COLOQUE AQUI O WHATSAPP QUE RECEBERÁ A CONFIRMAÇÃO
+
+const presentes = [
+
+"Manta para sofá","Capa neutra","Almofadas","Capa almofadas","Cortina blackout",
+"Cortina lisa","Quadro decoração","Planta canto","Prateleiras","Puff",
+"Frase decoração","Mesa de centro ou canto","Varão para cortina","Tapete felpudo",
+"Jogo de lençóis","Cobertor casal","Manta casal","Cabides","Organizadores",
+"Travesseiro","Espelho grande","Planta seca decoração","Cortina","Abajur",
+
+"Jogo de panelas","Jogo de xícaras","Jogo de sobremesa","Jogo de copos",
+"Jogo de taças","Jogo de talheres","Jogos de pratos","Aparelho de jantar",
+"Lavadora de salada","Kit faqueiro","Kit churrasco","Kit utilidades",
+"Colheres de silicone","Colher de pau","Saladeira","Travessas de vidro c/tampas",
+"Formas de bolo","Pratos para bolo","Suporte para bolos","Pirex",
+"Bandejas de inox","Jarras de suco","Jarras tupperware","Tábua de cortes",
+"Conjunto de frigideiras","Sanduicheira","Kit fondue","Porta detergente",
+"Porta temperos","Escorredor de louças","Vasilhas c/tampas","Cafeteira",
+"Batedeira","Panela de pressão","Espremedor de frutas","Bule de café",
+"Garrafa de café","Saleiro","Fruteira de mesa","Toalha de mesa",
+"Suporte papel toalha","Porta copos","Porta guardanapos","Lixeira cozinha",
+"Tapetes cozinha","Kit de tesouras","Rolo para massas","Kit panos de pratos",
+"Abridor de latas e rolhas","Kit pizza","Mixer triturador",
+"Processador de alimentos","Kit ralador","Potes herméticos","Peneira",
+"Copo medidor","Porta frios","Amassador de batatas",
+"Borrifador de vinagre/azeite",
+
+"Porta escova de dente","Porta papel higiênico","Porta shampoo","Lixeira",
+"Tapetes","Toalhas de banho","Espelho","Toalha de piso","Cesto de roupa",
+"Escova sanitária","Varal","Rodo","Vassoura","Pá","Balde","Bacias",
+"Ferro de passar","Mop limpa e seca"
+
+]
+
+const lista = document.getElementById("lista")
+
+presentes.forEach((item)=>{
+
+let div = document.createElement("div")
+div.className="presente"
+
+let span = document.createElement("span")
+span.innerText=item
+
+let btn = document.createElement("button")
+btn.innerText="Confirmar presente"
+
+btn.onclick=()=>{
+
+let nome=document.getElementById("nome").value
+
+if(nome==""){
+alert("Digite seu nome primeiro 😊")
+return
+}
+
+let mensagem = `Olá! Sou ${nome} e vou presentear Kevin e Yasmin com: ${item} no Chá de Panela do dia 09/05/2026.`
+
+let url = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(mensagem)}`
+
+window.open(url,"_blank")
+
+}
+
+div.appendChild(span)
+div.appendChild(btn)
+
+lista.appendChild(div)
+
+})
+
+</script>
+
+</body>
+</html>
